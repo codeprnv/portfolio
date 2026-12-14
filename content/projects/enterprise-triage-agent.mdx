@@ -1,0 +1,56 @@
+---
+title: "Enterprise Logistics AI Triage Agent [NDA]"
+slug: "enterprise-triage-agent"
+shortTitle: "Logistics AI Triage Agent"
+tagline: "Automated KEDB incident-triage workflows across enterprise CRM, ops, and SAP."
+summary: "Automated Known Error Database (KEDB) incident-triage agent built for global maritime container shipping logistics operations, correlating L2 tickets across Dynamics 365 CRM, internal shipping software, and SAP."
+year: "2026"
+order: 5
+featured: false
+nda: true
+categories:
+  - automation
+stack:
+  - Copilot Studio
+  - M365 Agent Builder
+  - Dynamics 365 CRM
+  - SAP (TM/SD/FICO/MM)
+  - ITIL
+highlights:
+  - "Copilot Studio & M365 Agent Builder"
+  - "KEDB incident correlation"
+  - "Sanitized walkthrough available"
+visualType: "diagram-nda"
+traceSteps:
+  - step: 1
+    title: "Incident Context Intake"
+    actor: "Dynamics 365 / Ops"
+    detail: "An L2 support engineer inputs ticket symptoms spanning customer CRM records or internal shipping lifecycle stages."
+    highlightNodeIds: ["intake"]
+  - step: 2
+    title: "KEDB Pattern Matching"
+    actor: "Copilot Studio Agent"
+    detail: "The agent queries structured Known Error Database (KEDB) runbooks to surface candidate root causes and diagnostic checks."
+    highlightNodeIds: ["kedb"]
+  - step: 3
+    title: "Cross-Module Triage Route"
+    actor: "SAP TM/SD/FICO/MM"
+    detail: "Guides the engineer toward the responsible SAP or downstream integration boundary under ITIL escalation rules."
+    highlightNodeIds: ["sap"]
+---
+
+## Overview
+
+Designed during L2 production support for **Global Maritime / Container Shipping Logistics Operations**, this agent automates repetitive Known Error Database (KEDB) lookups and cross-system symptom correlation across enterprise CRM, operations, and ERP boundaries.
+
+> **Confidentiality Notice:** Client names, proprietary schemas, internal URLs, and production screenshots are strictly omitted under NDA. A sanitized architectural walkthrough is available live during interviews.
+
+## Architecture
+
+- **Agent Orchestration:** Built using **Microsoft Copilot Studio** and **Microsoft 365 Agent Builder** within enterprise data-boundary policies.
+- **KEDB Retrieval:** Indexes structured known-error runbooks so support engineers can match recurring integration symptoms consistently.
+- **Enterprise Domain Coverage:** Maps ticket diagnostics across **Microsoft Dynamics 365 CRM**, internal shipping lifecycle workflows, and **SAP (TM, SD, FICO, MM)** modules.
+
+## Key Trade-offs
+
+Grounding responses strictly in curated KEDB runbooks rather than open-ended generation prioritizes deterministic triage steps and auditability over unconstrained chat responses—essential in regulated enterprise support environments.

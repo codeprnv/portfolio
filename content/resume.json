@@ -1,0 +1,137 @@
+{
+  "updatedAt": "Dec 2026",
+  "basics": {
+    "name": "Pranav Pradhan",
+    "headline": "Backend-Leaning Full-Stack Developer & Systems Builder",
+    "location": "Thane / Mumbai, India",
+    "email": "contact@codeprnv.org",
+    "website": "https://codeprnv.org",
+    "github": "https://github.com/codeprnv",
+    "linkedin": "https://linkedin.com/in/codexprnv",
+    "summary": "Systems-focused developer experienced in designing and self-hosting distributed microservices, automating enterprise L2 incident workflows, and operating multi-cloud containerized applications across TypeScript, Node.js, Python, Kafka, Docker, OCI, and AWS EC2."
+  },
+  "experience": [
+    {
+      "company": "Tata Consultancy Services (TCS)",
+      "role": "L2 Application Support & Maintenance Associate",
+      "context": "Global Maritime / Container Shipping Logistics Operations",
+      "location": "Thane, India",
+      "period": "Mar 2026 — Present",
+      "bullets": [
+        "Manage production incident lifecycles across Microsoft Dynamics 365 CRM, internal shipping operations software, and SAP modules (TM, SD, FICO, MM).",
+        "Design and build automated Known Error Database (KEDB) incident-triage agents using Microsoft Copilot Studio and Microsoft 365 Agent Builder to streamline L2 diagnostics.",
+        "Investigate cross-system integration issues, API timeouts, and workflow discrepancies under ITIL incident management processes."
+      ],
+      "tags": [
+        "Microsoft Copilot Studio",
+        "M365 Agent Builder",
+        "Dynamics 365 CRM",
+        "SAP (TM/SD/FICO/MM)",
+        "ITIL"
+      ]
+    },
+    {
+      "company": "Independent Systems Builder & Full-Stack Developer",
+      "role": "Distributed Architecture & Self-Hosting",
+      "context": "codeprnv.org",
+      "location": "Thane / Mumbai, India",
+      "period": "2024 — Present",
+      "bullets": [
+        "Architected, containerized, and self-hosted distributed web platforms (Aegis, Zyra, MovieFlix, Validus) using TypeScript, Node.js, Python, and Confluent Kafka.",
+        "Operated multi-cloud compute nodes across Oracle Cloud Infrastructure (OCI) and AWS EC2 with Docker Compose, Nginx reverse proxies, and Cloudflare DNS routing.",
+        "Implemented Redis-backed rate limiting, JWT session lifecycles, and relational audit trails using Upstash Redis and Neon PostgreSQL."
+      ],
+      "tags": [
+        "TypeScript",
+        "Node.js",
+        "Kafka",
+        "Docker Compose",
+        "OCI",
+        "AWS EC2",
+        "Nginx",
+        "Cloudflare"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Aegis — Microservices Auth & Security Platform",
+      "summary": "Decoupled authentication & API gateway architecture (api-gateway, iam-service, notification-service, audit-service) backed by Neon PostgreSQL, Upstash Redis, and Cloudflare across OCI & AWS EC2.",
+      "stack": ["TypeScript", "Node.js", "Prisma", "PostgreSQL", "Redis", "Cloudflare"],
+      "url": "https://aegis.codeprnv.org"
+    },
+    {
+      "name": "Zyra — Event-Driven Microservices E-Commerce",
+      "summary": "Nx monorepo microservices e-commerce system using Confluent Kafka for asynchronous order, inventory, auth, email verification, and password-reset flows.",
+      "stack": ["TypeScript", "Nx Monorepo", "Confluent Kafka", "Node.js", "Docker"],
+      "url": "https://github.com/codeprnv/zyra"
+    },
+    {
+      "name": "MovieFlix — Containerized Streaming Platform",
+      "summary": "Full-stack media catalog containerized with Docker Compose, reverse-proxied via Nginx, and self-hosted on AWS EC2 with Firebase Auth and TMDB API.",
+      "stack": ["React", "Express.js", "Nginx", "Docker Compose", "AWS EC2"],
+      "url": "https://github.com/codeprnv/movieflix_03"
+    },
+    {
+      "name": "Validus — Python Backend & Interactive API Docs",
+      "summary": "Python REST service with strict schema validation and interactive OpenAPI documentation hosted behind Cloudflare DNS.",
+      "stack": ["Python", "OpenAPI", "REST API", "Cloudflare"],
+      "url": "https://validus.codeprnv.org"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Backend & Systems",
+      "items": [
+        "TypeScript",
+        "Node.js",
+        "Express.js",
+        "Fastify",
+        "Python",
+        "Core Java",
+        "Confluent Kafka",
+        "Prisma",
+        "Nx Monorepos"
+      ]
+    },
+    {
+      "group": "Frontend",
+      "items": ["React", "Next.js", "Tailwind CSS"]
+    },
+    {
+      "group": "Databases & Caching",
+      "items": ["PostgreSQL (Neon)", "Redis (Upstash)", "MongoDB", "SQL", "PL/SQL"]
+    },
+    {
+      "group": "Cloud & DevOps",
+      "items": [
+        "Docker",
+        "Docker Compose",
+        "AWS EC2",
+        "Oracle Cloud Infrastructure (OCI)",
+        "Cloudflare",
+        "Nginx",
+        "Unix / Shell Scripting"
+      ]
+    },
+    {
+      "group": "Enterprise & Workflow",
+      "items": [
+        "Microsoft Copilot Studio",
+        "Microsoft 365 Agent Builder",
+        "Dynamics 365 CRM",
+        "SAP (TM, SD, FICO, MM)",
+        "Agile",
+        "ITIL"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Sc. in Information Technology / Computer Science",
+      "institution": "[TODO: Autonomous College Name — Mumbai / Thane]",
+      "period": "Graduated 2025",
+      "details": "Coursework in Distributed Systems, Relational Databases (SQL / PL-SQL), Computer Networks, Core Java, and Unix/Shell."
+    }
+  ]
+}

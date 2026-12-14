@@ -1,0 +1,63 @@
+---
+title: "Zyra — Event-Driven Microservices E-Commerce"
+slug: "zyra"
+shortTitle: "Zyra"
+tagline: "Nx monorepo services orchestrated asynchronously over Confluent Kafka."
+summary: "Asynchronous e-commerce backend built inside an Nx TypeScript monorepo using Confluent Kafka to decouple order orchestration, inventory state, authentication, and verification emails."
+year: "2025"
+order: 2
+featured: true
+nda: false
+categories:
+  - backend
+  - microservices
+stack:
+  - TypeScript
+  - Nx Monorepo
+  - Kafka
+  - Node.js
+  - PostgreSQL
+  - Docker
+highlights:
+  - "Confluent Kafka event bus"
+  - "Shared Nx TypeScript contracts"
+  - "Auth & email verification flows"
+visualType: "diagram-zyra"
+repoFullName: "codeprnv/zyra"
+links:
+  repo: "https://github.com/codeprnv/zyra"
+traceSteps:
+  - step: 1
+    title: "Order Command Accepted"
+    actor: "Order Producer"
+    detail: "The order service validates the DTO contract from the shared Nx library and publishes a domain event without waiting on downstream mail or inventory."
+    highlightNodeIds: ["producer", "kafka"]
+  - step: 2
+    title: "Broker Fan-Out"
+    actor: "Confluent Kafka"
+    detail: "Kafka persists the partitioned event stream and exposes durable offsets to independent consumer groups."
+    highlightNodeIds: ["kafka"]
+  - step: 3
+    title: "Async Consumer Execution"
+    actor: "Inventory & Auth/Mail"
+    detail: "Downstream consumers update inventory state and dispatch transactional verification or order emails independently."
+    highlightNodeIds: ["inventory", "notify"]
+---
+
+## Overview
+
+Zyra explores event-driven backend orchestration for e-commerce domains, keeping checkout and user-lifecycle mutations decoupled through durable message topics rather than synchronous REST chains.
+
+## Architecture
+
+- **Nx Monorepo Workspace:** Houses service apps alongside shared TypeScript event schemas, validation helpers, and DTO types so producers and consumers cannot drift silently.
+- **Confluent Kafka Event Bus:** Routes domain events across order processing, inventory synchronization, and user notification consumers.
+- **Auth & Lifecycle Flows:** Dedicated authentication service supporting account registration, email verification tokens, and password-reset flows.
+
+## Key Trade-offs
+
+Adopting Kafka introduces eventual consistency between order acceptance and downstream inventory/notification processing. Explicit event contracts and idempotent consumer handling are used to make retries safe under transient broker or network failures.
+
+## Infrastructure & Deployment
+
+Containerized local topology via **Docker** enables deterministic multi-service startup and end-to-end event debugging before deployment.

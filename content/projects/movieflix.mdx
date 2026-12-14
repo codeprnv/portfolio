@@ -1,0 +1,47 @@
+---
+title: "MovieFlix — Containerized Streaming Platform"
+slug: "movieflix"
+shortTitle: "MovieFlix"
+tagline: "Docker Compose full-stack catalog reverse-proxied by Nginx on AWS EC2."
+summary: "Full-stack media discovery and streaming catalog containerized with Docker Compose, fronted by an Nginx reverse proxy, and self-hosted on AWS EC2 behind Cloudflare."
+year: "2024"
+order: 3
+featured: false
+nda: false
+categories:
+  - backend
+  - devops
+stack:
+  - React
+  - Express.js
+  - Nginx
+  - Docker
+  - AWS EC2
+highlights:
+  - "Multi-container Docker Compose"
+  - "Nginx reverse-proxy routing"
+  - "Self-hosted on AWS EC2"
+visualType: "screenshot"
+image: "/images/projects/movieflix.png"
+repoFullName: "codeprnv/movieflix_03"
+links:
+  repo: "https://github.com/codeprnv/movieflix_03"
+---
+
+## Overview
+
+MovieFlix is a self-hosted media catalog and API proxy built to practice production container networking, reverse-proxy caching, and cloud VM operations end to end.
+
+## Architecture
+
+- **Client Application:** React frontend authenticated via Firebase Auth with responsive media browsing and category discovery.
+- **API Proxy Layer:** Express.js backend mediating TMDB API metadata requests so API credentials stay server-side.
+- **Reverse Proxy & Isolation:** Nginx sits in front of the containerized frontend and API services inside a shared Docker Compose network.
+
+## Key Trade-offs
+
+Keeping the backend proxy inside the same Docker Compose stack on a single EC2 instance simplifies deployment and internal DNS resolution, while Nginx clean-path routing cleanly separates static delivery from `/api` upstream traffic.
+
+## Infrastructure & Deployment
+
+Packaged with **Docker Compose**, fronted by **Nginx**, and deployed on **AWS EC2** behind **Cloudflare** DNS.

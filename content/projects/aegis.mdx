@@ -1,0 +1,67 @@
+---
+title: "Aegis — Microservices Auth & Security Platform"
+slug: "aegis"
+shortTitle: "Aegis"
+tagline: "Decoupled API gateway, IAM, audit logging, and notification microservices."
+summary: "Distributed authentication and security gateway separating API routing, IAM, audit trails, and transactional notifications across OCI, AWS EC2, Neon PostgreSQL, and Upstash Redis."
+year: "2025"
+order: 1
+featured: true
+nda: false
+categories:
+  - backend
+  - microservices
+  - devops
+stack:
+  - TypeScript
+  - Node.js
+  - Prisma
+  - PostgreSQL
+  - Redis
+  - Cloudflare
+  - AWS EC2
+highlights:
+  - "4 decoupled microservices"
+  - "Self-hosted on OCI & EC2"
+  - "Redis rate limits & audit logs"
+visualType: "diagram-aegis"
+repoFullName: "codeprnv/aegis"
+links:
+  live: "https://aegis.codeprnv.org"
+  repo: "https://github.com/codeprnv/aegis"
+traceSteps:
+  - step: 1
+    title: "Edge TLS & DNS Routing"
+    actor: "Cloudflare Edge"
+    detail: "Incoming client traffic terminates TLS at Cloudflare and forwards origin-verified requests toward the gateway node."
+    highlightNodeIds: ["edge", "gateway"]
+  - step: 2
+    title: "Rate-Limit & Token Check"
+    actor: "API Gateway + Redis"
+    detail: "The gateway enforces sliding-window rate limits and checks token revocation keys in Upstash Redis before proxying upstream."
+    highlightNodeIds: ["gateway", "redis"]
+  - step: 3
+    title: "IAM Verification & Audit"
+    actor: "IAM & Audit Services"
+    detail: "IAM validates session state against Neon PostgreSQL while emitting structured security events to the independent audit service."
+    highlightNodeIds: ["iam", "audit", "postgres"]
+---
+
+## Overview
+
+Aegis separates authentication, request routing, security auditing, and transactional email delivery into four focused TypeScript/Node.js services instead of bundling identity logic inside a single application monolith.
+
+## Architecture
+
+- **API Gateway (`api-gateway`):** Central entry point handling request normalization, JWT verification, and Redis-backed rate limiting.
+- **Identity Service (`iam-service`):** Owns credential hashing, session rotation, and role/permission persistence in Neon serverless PostgreSQL via Prisma.
+- **Audit Service (`audit-service`):** Records immutable authentication and anomaly events asynchronously so security telemetry stays isolated from user-facing latency.
+- **Notification Service (`notification-service`):** Dispatches verification and security-alert emails through Resend.
+
+## Key Trade-offs
+
+Splitting IAM and audit logging into distinct services adds internal hop latency compared to an in-process middleware, so ephemeral session checks and revocation lists are cached in **Upstash Redis** to keep gateway verification fast while retaining strict database isolation.
+
+## Infrastructure & Deployment
+
+Self-hosted across **Oracle Cloud Infrastructure (OCI)** and **AWS EC2** compute nodes behind **Cloudflare** DNS and TLS routing, with reproducible container configuration and environment isolation.

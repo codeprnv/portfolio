@@ -1,0 +1,11 @@
+.next/
+.content-collections/
+node_modules/
+out/
+build/
+next-env.d.ts
+package-lock.json
+docs/
+PRODUCT.md
+README.md
+AGENTS.md

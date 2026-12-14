@@ -1,0 +1,61 @@
+---
+title: "Validus — Python Backend & Interactive API Docs"
+slug: "validus"
+shortTitle: "Validus"
+tagline: "Schema-validated Python REST service with live OpenAPI documentation."
+summary: "Lightweight Python backend service engineered with strict schema validation and interactive OpenAPI documentation hosted live behind Cloudflare DNS."
+year: "2025"
+order: 4
+featured: false
+nda: false
+categories:
+  - backend
+  - devops
+stack:
+  - Python
+  - OpenAPI
+  - Cloudflare
+  - Linux
+highlights:
+  - "Strict schema validation"
+  - "Interactive OpenAPI docs"
+  - "Live at validus.codeprnv.org"
+visualType: "screenshot"
+image: "/images/projects/validus.png"
+links:
+  live: "https://validus.codeprnv.org"
+  repo: "https://github.com/codeprnv"
+traceSteps:
+  - step: 1
+    title: "Structured Request Arrival"
+    actor: "Cloudflare → API"
+    detail: "Client requests arrive over HTTPS via Cloudflare DNS and hit the Python ASGI/REST validation layer."
+    highlightNodeIds: ["client", "api"]
+  - step: 2
+    title: "Schema Contract Check"
+    actor: "Validator Layer"
+    detail: "Incoming payloads are parsed against strict typed schemas, returning deterministic 422 field errors on contract violations."
+    highlightNodeIds: ["validator"]
+  - step: 3
+    title: "Typed Response & Spec Sync"
+    actor: "OpenAPI Docs"
+    detail: "The same schema definitions automatically power the interactive OpenAPI/Swagger documentation at validus.codeprnv.org."
+    highlightNodeIds: ["docs"]
+---
+
+## Overview
+
+Validus focuses on predictable API ergonomics in Python: strict input/output schema contracts paired with zero-drift OpenAPI documentation that stays automatically aligned with route handlers.
+
+## Architecture
+
+- **Typed Validation Layer:** Enforces clear request shapes and deterministic error payloads before business handlers execute.
+- **Self-Documenting Spec:** Interactive OpenAPI/Swagger UI served directly so consumers can inspect schemas and test endpoints live.
+
+## Key Trade-offs
+
+Deriving OpenAPI documentation directly from runtime validation models eliminates manual Swagger YAML maintenance, keeping client contracts accurate as endpoints evolve.
+
+## Infrastructure & Deployment
+
+Hosted behind **Cloudflare** DNS at `validus.codeprnv.org` with live availability monitored by `/api/health`.
